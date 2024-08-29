@@ -1,0 +1,5 @@
+#!/bin/sh
+
+# Decode the payload of a JWT token
+
+cut -d. -f2 | base64 -d 2>/dev/null | jq

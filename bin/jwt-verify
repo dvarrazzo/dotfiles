@@ -1,0 +1,42 @@
+#!/bin/bash
+
+# Read a JWT from stdin and verify it against the pepper.
+# In case of success, print the input JWT to stdout.
+
+# Env vars used:
+#   PEPPER: the JWT encryption secret
+
+set -euo pipefail
+
+function b64url { base64 -w0 | tr "+/" "-_" | tr -d "="; }
+function json2b64 { jq -c | tr -d '\n' | b64url; }
+
+function log { echo "$@" >&2; }
+function error { log "ERROR: $@"; exit 1; }
+function usage { log "usage: $(basename "$0") [--pepper]" && error "$@"; }
+
+export PEPPER="${PEPPER:-}"
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --pepper)
+            [[ ! ${PEPPER} ]] || usage "pepper already provided"
+            shift
+            export PEPPER="$1"
+            shift
+            ;;
+        *)
+            usage "Unknown parameter: $1"
+            ;;
+    esac
+done
+[[ ${PEPPER:-} ]] || usage "pepper not provided"
+
+jwt=$(cat /dev/stdin)
+hp=$(echo "$jwt" | cut -d. -f1-2)
+got_signature=$(echo "$jwt" | cut -d. -f3)
+hexkey=$(echo -n $PEPPER | xxd -p | tr -d '\n')
+new_signature=$(echo -n "${hp}" \
+    | openssl dgst -sha256 -mac HMAC -macopt hexkey:${hexkey} -binary | b64url)
+[[ "$new_signature" == "$got_signature" ]] || error "JWT signature doesn't match"
+log "JWT signature OK"
+echo "$jwt"

@@ -1,0 +1,50 @@
+#!/bin/bash
+
+# Read a JSON payload from stdin and print a JWT token containing it.
+
+# Env vars used:
+#   PEPPER: the JWT encryption secret
+
+set -euo pipefail
+
+function b64url { base64 -w0 | tr "+/" "-_" | tr -d "="; }
+function json2b64 { jq -c | tr -d '\n' | b64url; }
+
+function log { echo "$@" >&2; }
+function error { log "ERROR: $@"; exit 1; }
+function usage { log "usage: $(basename "$0") [--add-iat] [--pepper]" && error "$@"; }
+
+iat=""
+export PEPPER="${PEPPER:-}"
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --add-iat)
+            iat="$(date --utc +%s)"
+            shift
+            ;;
+        --pepper)
+            [[ ! ${PEPPER} ]] || usage "pepper already provided"
+            shift
+            export PEPPER="$1"
+            shift
+            ;;
+        *)
+            usage "Unknown parameter: $1"
+            ;;
+    esac
+done
+[[ ${PEPPER:-} ]] || usage "pepper not provided"
+
+payload=$(cat /dev/stdin)
+
+# Add the iat value if requested
+if [[ "${iat}" ]]; then
+    payload=$(echo "$payload" | jq ". += {\"iat\": ${iat}}")
+fi
+
+payload=$(echo "$payload" | json2b64)
+header=$(echo -n '{"alg": "HS256", "typ": "JWT"}' | json2b64)
+hexkey=$(echo -n $PEPPER | xxd -p | tr -d '\n')
+signature=$(echo -n "${header}.${payload}" \
+    | openssl dgst -sha256 -mac HMAC -macopt hexkey:${hexkey} -binary | b64url)
+echo "${header}.${payload}.${signature}"
