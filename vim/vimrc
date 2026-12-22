@@ -415,6 +415,17 @@ if &term=="xterm" || has("gui_running")
 endif
 
 set background=dark
+
+" The default backgrounds are the palette's bright colors, too pale to read on.
+" Must be after "set background", which resets the colors.
+if &t_Co >= 256 && !has("gui_running")
+    hi Error      ctermfg=15 ctermbg=124
+    hi SpellBad   ctermbg=88
+    hi SpellCap   ctermbg=24
+    hi SpellRare  ctermbg=54
+    hi SpellLocal ctermbg=23
+endif
+
 set guifont=Monospace\ 9 " smaller font
 set statusline=%<%f%h%m%r\ %y%=[%b\ 0x%B]\ \ [%l,%c%V]\ %P
 set laststatus=2        " Always show the status line
