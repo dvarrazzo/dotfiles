@@ -1,5 +1,7 @@
-#!/bin/sh
+#!/bin/bash
 
-# Decode the payload of a JWT token
+# Decode the header of a JWT token
 
-cut -d. -f1 | base64 -d 2>/dev/null | jq
+set -euo pipefail
+
+cut -d. -f1 | (base64 -d 2>/dev/null || true) | jq
