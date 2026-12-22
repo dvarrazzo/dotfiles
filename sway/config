@@ -131,7 +131,7 @@ bindsym $mod+Shift+0 move container to workspace number $ws10
 
 # Move workspaces
 bindsym $mod+Shift+less move workspace to output left
-bindsym $mod+Shift+greater move workspace to output left
+bindsym $mod+Shift+greater move workspace to output right
 
 
 # reload the configuration file
