@@ -273,14 +273,10 @@ input type:keyboard {
 }
 
 input type:touchpad {
-    natural_scroll enabled
+    natural_scroll disabled
     dwt enabled
     click_method clickfinger
     tap disabled
-}
-
-input type:pointer {
-    natural_scroll enabled
 }
 
 # Under i3 these were started by gnome-session, from the autostart dirs.
