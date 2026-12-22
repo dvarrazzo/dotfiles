@@ -54,3 +54,4 @@ link flake8 ~/.config/flake8
 link i3/config ~/.config/i3/config
 link i3/i3blocks/ ~/.config/i3blocks
 link sway/config ~/.config/sway/config
+link foot/foot.ini ~/.config/foot/foot.ini
