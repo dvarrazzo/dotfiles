@@ -10,6 +10,8 @@
     br = branch
     ca = commit --amend
     can = commit --amend --no-edit
+    # current branch
+    cb = rev-parse --abbrev-ref HEAD
     ci = commit
     co = checkout
     cp = cherry-pick
@@ -19,9 +21,11 @@
     l1 = log --oneline
     lo = log --oneline
     lf = log --name-only
+    ls = ls-files
     ln = log --name-only
     loog = log --pretty=fuller
     # Needed as git < 2.14 doesn't have pull --autostash
+    pp = pull --prune
     pr = -c rebase.autoStash=true pull --rebase
     pus = push
     rc = rebase --continue
@@ -30,6 +34,7 @@
     rv = remote -v
     sm = submodule
     st = status
+    wt = worktree
 
 [core]
     excludesfile = ~/.gitignore
