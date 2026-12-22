@@ -1,0 +1,81 @@
+/* Same look as swaybar and i3bar */
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: FontAwesome, sans-serif;
+    font-size: 10pt;
+}
+
+window#waybar {
+    background: #000000;
+    color: #ffffff;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: #888888;
+    background: #222222;
+    border: 1px solid #333333;
+}
+
+#workspaces button.visible {
+    color: #ffffff;
+    background: #5f676a;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    background: #285577;
+    border-color: #4c7899;
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background: #900000;
+    border-color: #2f343a;
+}
+
+#mode {
+    padding: 0 6px;
+    background: #900000;
+}
+
+#custom-player, #memory, #disk, #network, #cpu, #battery, #temperature,
+#pulseaudio, #clock {
+    padding: 0 7px;
+    border-right: 1px solid #666666;
+}
+
+#memory, #network {
+    border-right: none;
+}
+
+#network.bandwidth {
+    border-right: 1px solid #666666;
+}
+
+#network {
+    color: #00ff00;
+}
+
+#network.bandwidth {
+    color: #ffffff;
+}
+
+#network.disconnected {
+    color: #aaaaaa;
+}
+
+#battery.warning.discharging {
+    color: #cccc16;
+}
+
+#battery.critical.discharging, #temperature.critical {
+    color: #cc1616;
+}
+
+#tray {
+    padding: 0 4px;
+}

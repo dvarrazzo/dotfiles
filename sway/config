@@ -203,6 +203,9 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 bar {
+    # To go back to the plain sway bar comment out this line. status_command and
+    # the look below are only used by that; waybar has its own config.
+    swaybar_command waybar
     status_command i3blocks
     position top
     # sway: no "primary" output under Wayland
@@ -220,6 +223,7 @@ bar {
 
 # Make the window open clicking on the volume blocklet floating
 for_window [window_role="^alsamixer$"] floating enable
+for_window [app_id="pavucontrol"] floating enable, resize set 800 500
 
 
 # Note: use `xev` to find the keys

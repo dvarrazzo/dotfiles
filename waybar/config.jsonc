@@ -1,0 +1,115 @@
+// Bar for sway, started by the "bar" block in sway/config. See man 5 waybar.
+// Unlike swaybar it opens the menus of the tray icons.
+{
+    "layer": "bottom",
+    "position": "top",
+    "height": 24,
+    "spacing": 0,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-right": [
+        "custom/player", "memory", "disk", "network", "network#bandwidth",
+        "cpu", "battery", "temperature", "pulseaudio", "clock", "tray"
+    ],
+
+    "sway/workspaces": {
+        "disable-scroll": true
+    },
+
+    "sway/mode": {
+        "tooltip": false
+    },
+
+    // The i3blocks script. bin/i3-player-notify sends the signal on track change.
+    // Left click: play/pause; right: show the player; scroll: change track.
+    "custom/player": {
+        "exec": "~/.config/i3blocks/player",
+        "interval": "once",
+        "signal": 13,
+        "tooltip": false,
+        "on-click": "BLOCK_BUTTON=1 ~/.config/i3blocks/player",
+        "on-click-right": "BLOCK_BUTTON=3 ~/.config/i3blocks/player",
+        "on-scroll-up": "BLOCK_BUTTON=4 ~/.config/i3blocks/player",
+        "on-scroll-down": "BLOCK_BUTTON=5 ~/.config/i3blocks/player"
+    },
+
+    "memory": {
+        "interval": 30,
+        "format": "MEM {avail:0.1f}G",
+        "tooltip-format": "{used:0.1f}G used of {total:0.1f}G\nswap: {swapUsed:0.1f}G of {swapTotal:0.1f}G"
+    },
+
+    "disk": {
+        "interval": 30,
+        "path": "/home",
+        "unit": "GiB",
+        "format": "HOME {specific_free:0.0f}G"
+    },
+
+    "network": {
+        "interval": 10,
+        "format": "{ipaddr}",
+        "format-disconnected": "offline",
+        "tooltip-format": "{ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) on {ifname}"
+    },
+
+    "network#bandwidth": {
+        "interval": 5,
+        "format": "IN {bandwidthDownBytes} OUT {bandwidthUpBytes}",
+        "format-disconnected": "",
+        "tooltip": false
+    },
+
+    "cpu": {
+        "interval": 10,
+        "format": "CPU {usage}%"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": {"warning": 29, "critical": 14},
+        "format": "{icon} {capacity}%",
+        "format-charging": "{icon} \uf0e7 {capacity}% ({time})",
+        "format-discharging": "{icon} {capacity}% ({time})",
+        "format-full": "{icon} \uf0e7 {capacity}%",
+        "format-time": "{H}:{m}",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    // The number of the hwmon directory can change at boot, this path doesn't
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "interval": 10,
+        "critical-threshold": 90,
+        "format": "T {temperatureC}\u00b0C",
+        "tooltip": false
+    },
+
+    // Left click: mute; right: mixer; scroll: change volume
+    "pulseaudio": {
+        "scroll-step": 5,
+        "format": "{icon} {volume}%",
+        "format-muted": "\uf026 <s>{volume}%</s>",
+        "format-icons": ["\uf026", "\uf027", "\uf028"],
+        "on-click": "amixer -q -D pulse sset Master toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "clock": {
+        "format": "{:%a %d %b %H:%M %Z}",
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "on-click": "gnome-clocks",
+        "on-click-right": "XDG_CURRENT_DESKTOP=GNOME gnome-control-center system datetime"
+    },
+
+    "tray": {
+        "icon-size": 20,
+        "spacing": 3,
+        // Waybar can't find its own icon, so this doesn't show if it is paused
+        "icons": {
+            "cloud-drive-ui": "/home/piro/.CloudStation/CloudStation.app/images/ico_72_cloud_station.png"
+        }
+    }
+}

@@ -31,5 +31,5 @@ do
     while read -r -t 0.3 line; do :; done
 
     # Don't fail if the bar is being restarted
-    pkill -RTMIN+${signal} -x i3blocks || true
+    pkill -RTMIN+${signal} -x 'i3blocks|waybar' || true
 done < <(exec 9>&-; exec dbus-monitor "$changed" "$owner")
