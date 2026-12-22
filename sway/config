@@ -285,6 +285,7 @@ input type:pointer {
 
 # Under i3 these were started by gnome-session, from the autostart dirs.
 # "exec" runs at sway startup only, not on config reload.
+exec gnome-keyring-daemon --start --components=ssh
 exec nm-applet --indicator
 exec blueman-applet
 exec indicator-sound-switcher
