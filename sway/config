@@ -234,7 +234,8 @@ bindsym XF86AudioNext exec /home/piro/etc/bin/i3-player-method Next
 # App shortcuts
 bindsym $mod+Shift+b exec firefox
 bindsym $mod+Shift+e exec pcmanfm
-bindsym $mod+Shift+p exec pkexec synaptic
+# sway: XWayland only accepts our own user, synaptic runs as root
+bindsym $mod+Shift+p exec xhost +si:localuser:root && pkexec synaptic
 # If the var is not set to GNOME the panel will be empty
 bindsym $mod+Shift+s exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+Shift+v exec gvim
@@ -288,7 +289,8 @@ exec nm-applet --indicator
 exec blueman-applet
 exec indicator-sound-switcher
 exec synology-cloud-station-drive autostart
-exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+# It segfaults showing the password dialog on native Wayland: use XWayland.
+exec env GDK_BACKEND=x11 /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 
 # Refresh the player block on track change. The script needs
 # $XDG_RUNTIME_DIR/i3 to exist, for its lock.
