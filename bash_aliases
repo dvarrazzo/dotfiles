@@ -24,7 +24,7 @@ alias gk="gitk-dark --all -d &"
 alias indent='sed -e "s/^\(.*\)/    \1/"'
 alias d='docker'
 alias dr='docker run -it --rm'
-alias dc='docker-compose'
+alias dc='docker compose'
 alias s='source .venv/bin/activate'
 
 alias ..="cd .."
