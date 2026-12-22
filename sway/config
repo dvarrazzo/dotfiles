@@ -28,7 +28,10 @@ font pango:DejaVu Sans Mono 8
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+# sway: gnome-terminal reuses the server of the i3 session while both run,
+# so its windows open there; foot is independent. Switch back when sway runs alone.
+# bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec foot
 
 # kill focused window
 bindsym $mod+Shift+d kill
@@ -95,7 +98,8 @@ bindsym $mod+a focus parent
 #bindsym $mod+d focus child
 
 # rename the current workspace
-bindsym $mod+Shift+n exec "i3-input -F 'rename workspace to %s' -P 'New workspace name '"
+# sway: i3-input is X11/i3 only; ask the name with dmenu instead
+bindsym $mod+Shift+n exec swaymsg rename workspace to "'$(dmenu -p 'New workspace name' < /dev/null)'"
 
 # move the currently focused window to the scratchpad
 bindsym $mod+minus move scratchpad
@@ -154,14 +158,14 @@ bindsym $mod+Shift+greater move workspace to output left
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
-# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
-bindsym $mod+Shift+Mod1+r restart
-# exit i3 (logs you out of your X session)
-bindsym $mod+Shift+q exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -b 'Yes, exit i3' 'i3-msg exit'"
+# sway: there is no "restart" command, only reload
+# bindsym $mod+Shift+Mod1+r restart
+# exit sway (logs you out of your Wayland session)
+bindsym $mod+Shift+q exec "swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'"
 bindsym $mod+Shift+Mod1+q exit
 
-# lock i3
-bindsym $mod+Shift+Mod1+l exec gnome-screensaver-command --lock
+# lock sway
+bindsym $mod+Shift+Mod1+l exec swaylock -f -c 000000
 # other options:
 # i3lock --color 000000
 # exec xset dpms force off
@@ -234,7 +238,8 @@ bindsym $mod+Shift+p exec pkexec synaptic
 # If the var is not set to GNOME the panel will be empty
 bindsym $mod+Shift+s exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+Shift+v exec gvim
-bindsym Print exec flameshot gui
+# sway: flameshot is unreliable here; select a region with slurp, save with grim
+bindsym Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
 
 # Special windows behaviour
 for_window [class="^Gitk$"] floating enable
@@ -272,3 +277,19 @@ input type:touchpad {
     click_method clickfinger
     tap disabled
 }
+
+input type:pointer {
+    natural_scroll enabled
+}
+
+# Under i3 these were started by gnome-session, from the autostart dirs.
+# "exec" runs at sway startup only, not on config reload.
+exec nm-applet --indicator
+exec blueman-applet
+exec indicator-sound-switcher
+exec synology-cloud-station-drive autostart
+exec /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+
+# Refresh the player block on track change. The script needs
+# $XDG_RUNTIME_DIR/i3 to exist, for its lock.
+exec mkdir -p "$XDG_RUNTIME_DIR/i3" && exec /home/piro/etc/bin/i3-player-notify
