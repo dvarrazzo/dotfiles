@@ -18,10 +18,11 @@ if [ -d "$HOME/.local/bin" ] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
     PATH="$HOME/.local/bin:$PATH"
 fi
 
-# Under sway nothing exports the address of the agent started by the sway config
+# Under sway use the GNOME ssh agent, started by systemd: SSH_AUTH_SOCK is unset
+# or points to gpg-agent, which doesn't have my keys.
 if [ -n "$SWAYSOCK" ]; then
-    if [ -z "$SSH_AUTH_SOCK" ] && [ -S "$XDG_RUNTIME_DIR/keyring/ssh" ]; then
-        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/keyring/ssh"
+    if [ -S "$XDG_RUNTIME_DIR/gcr/ssh" ]; then
+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
     fi
     # Left over from a previous i3-gnome session: makes vim wait 1s at startup
     unset SESSION_MANAGER
