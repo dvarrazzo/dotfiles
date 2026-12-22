@@ -701,9 +701,10 @@ command! HV echo
 
 let hostname = substitute(system('hostname'), '\n$', '', '')
 
-" bigger fonts on hi res displays
+" Same font as the terminal on hi res displays. foot uses the real screen dpi, so
+" its size 7 is 12 here.
 if hostname == 'akela' || hostname == 'baloo' || hostname == 'sherekhan'
-    set guifont=Monospace\ 10
+    set guifont=Ubuntu\ Mono\ 12
 endif
 
 if hostname == 'makkuro'
