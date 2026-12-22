@@ -7,7 +7,9 @@
 " slowing down gvim starting and generally doing what I don't want (I told you
 " edit this file: bloody edit it, don't tell me it's open somewhere in my 18 desks).
 " You want: sudo rm /usr/share/vim/addons/plugin/editexisting.vim
+" NB. Next time try 'vim-addons disable editexisting'
 
+let g:loaded_editexisting = 1
 
 " General {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -207,6 +209,7 @@ autocmd FileType text,rst,markdown setl tw=78
 autocmd FileType html,htmldjango,xml,xhtml setl ts=2 | setl sw=2 | setl sts=2
 autocmd FileType yaml setl ts=2 | setl sw=2 | setl sts=2
 autocmd FileType javascript setl ts=2 | setl sw=2 | setl sts=2
+autocmd FileType javascript.jsx setl ts=2 | setl sw=2 | setl sts=2
 autocmd FileType css setl ts=2 | setl sw=2 | setl sts=2
 autocmd FileType helm setl ts=2 | setl sw=2 | setl sts=2
 let g:vim_json_syntax_conceal = 0
@@ -219,6 +222,9 @@ autocmd BufRead,BufNewFile *.tmpl setl filetype=htmldjango
 
 " lektor files. they are not reST, but some content is
 autocmd BufRead,BufNewFile *.lr setl filetype=rst
+
+" Cython files
+autocmd BufRead,BufNewFile *.pxi setl filetype=pyrex
 
 " cindent in c-style files
 autocmd FileType c,cpp,java setl cindent
@@ -242,16 +248,17 @@ autocmd FileType rst setl spell
 " ALE configuration
 let g:ale_echo_msg_format = '[%code%] %severity%: %s (%linter%)'
 let g:ale_fixers = {
-\   'python': ['black'],
+\   'python': ['ruff', 'ruff_format', 'isort', 'black'],
 \   'javascript': ['eslint'],
 \   'rust': ['rustfmt'],
 \}
 let g:ale_linters = {
-\   'python': ['flake8', 'mypy'],
+\   'python': ['ruff', 'flake8', 'isort', 'mypy'],
 \}
 let g:ale_pattern_options = {
 \ '.*\.pyi$': {'ale_linters': ['mypy']},
 \}
+let g:ale_python_ruff_use_global = 0
 
 nnoremap <leader>f :ALEFix<CR>
 
@@ -366,7 +373,7 @@ let NERDTreeRespectWildIgnore=1
 let NERDTreeWinSize=21
 let NERDTreeIgnore = ['\~$', '\.pyc$', '\.bak$', '^__pycache__$',
     \ '^\.cache$[[dir]]', '\.egg-info$[[dir]]', '^\.git$[[dir]]',
-    \ '^\.mypy_cache$[[dir]]', '^\.pytest_cache$[[dir]]']
+    \ '^\.mypy_cache$[[dir]]', '^\.pytest_cache$[[dir]]', '^__editable__\.']
 
 nmap <leader>t :NERDTreeToggle<CR>
 nmap <leader>T :NERDTreeMirror<CR>
@@ -386,6 +393,11 @@ nmap <leader>T :NERDTreeMirror<CR>
     \ "C: change tree root dir \n"
     \ "u: tree root up one dir \n"
     \ "q: close"
+
+" Permanently disable editexisting
+" I just don't want to use it, I am ok to edit files in multiple places,
+" and slows down opening files.
+let g:loaded_editexisting = 1
 
 "}}}
 
