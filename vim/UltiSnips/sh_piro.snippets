@@ -16,15 +16,9 @@ psql -AXqt
 endsnippet
 
 snippet log "create a log function" !
-function log {
-	echo "$@" >&2
-}
+function log { echo "$@" >&2; }
 endsnippet
 
 snippet error "create a function to exit with error" !
-function error {
-	# Print an error message and exit.
-	log "ERROR: $@"
-	exit 1
-}
+function error { log "ERROR: $@"; exit 1; }
 endsnippet
