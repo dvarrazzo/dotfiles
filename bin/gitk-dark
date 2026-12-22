@@ -1,0 +1,32 @@
+#!/bin/sh
+# \
+exec wish "$0" -- "$@"
+
+source /usr/bin/gitk
+
+ttk::style configure . -background #44475a -foreground #f8f8f2 \
+    -fieldbackground #282a36 -troughcolor #282a36 \
+    -selectbackground #6272a4 -selectforeground #f8f8f2 \
+    -bordercolor #282a36 -lightcolor #44475a -darkcolor #44475a
+ttk::style map . \
+    -background [list active #6272a4 disabled #44475a] \
+    -foreground [list disabled #6272a4]
+ttk::style configure TEntry -foreground #f8f8f2 -insertcolor #f8f8f2
+ttk::style configure TCombobox -foreground #f8f8f2
+
+foreach s {TEntry TCombobox TSpinbox} {
+    ttk::style configure $s -fieldbackground #282a36 -foreground #f8f8f2 \
+        -insertcolor #f8f8f2
+    ttk::style map $s \
+        -fieldbackground [list readonly #282a36 disabled #44475a] \
+        -foreground [list disabled #6272a4]
+}
+ttk::style map TCombobox \
+    -selectbackground [list readonly #282a36] \
+    -selectforeground [list readonly #f8f8f2]
+
+# the combobox dropdown list is a classic Tk listbox
+option add *TCombobox*Listbox.background #282a36
+option add *TCombobox*Listbox.foreground #f8f8f2
+option add *TCombobox*Listbox.selectBackground #6272a4
+option add *TCombobox*Listbox.selectForeground #f8f8f2
