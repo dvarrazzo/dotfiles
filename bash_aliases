@@ -12,6 +12,21 @@ export UBUNTU_MENUPROXY=
 
 # NAAAAAHHH... CDPATH!
 CDPATH=".:~/dev:~:~/dev/fs"
+
+# Ensure ~/.local/bin is in PATH (needed when not running a login shell, e.g. under sway)
+if [ -d "$HOME/.local/bin" ] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Under sway nothing exports the address of the agent started by the sway config
+if [ -n "$SWAYSOCK" ]; then
+    if [ -z "$SSH_AUTH_SOCK" ] && [ -S "$XDG_RUNTIME_DIR/keyring/ssh" ]; then
+        export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/keyring/ssh"
+    fi
+    # Left over from a previous i3-gnome session: makes vim wait 1s at startup
+    unset SESSION_MANAGER
+fi
+
 export PATH=/home/piro/etc/bin:$PATH
 
 alias ll='ls -l'
