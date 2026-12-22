@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Display information about the track playing
-# Use i3-player-notify to receive updates on track change
+# Use player-notify to receive updates on track change
 
 set -euo pipefail
 # set -x
@@ -80,8 +80,8 @@ function escape_html () {
 metadata=$(qdbus $player $path $interface.Metadata)
 
 # Print a metadata field. Fields with many values, such as the artists, have the
-# values after the first on lines of their own: join them, because i3blocks
-# gives a meaning to every output line.
+# values after the first on lines of their own: join them, to display
+# everything on one line.
 function field () {
     awk -v key="xesam:$1:" '
         $1 == key { found = 1; sub(/^[^ ]+ ?/, ""); out = $0; next }

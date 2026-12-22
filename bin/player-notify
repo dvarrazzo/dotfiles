@@ -1,14 +1,14 @@
 #!/bin/bash
 
 # Listen to track changes from a media player
-# and signal the player i3block to refresh.
+# and signal the player in waybar to refresh.
 
 set -euo pipefail
 # set -x
 
 signal=13
 
-exec 9> "$XDG_RUNTIME_DIR/i3-player-notify.lock"
+exec 9> "$XDG_RUNTIME_DIR/player-notify.lock"
 if ! flock -n 9; then
     echo "Already running" >&2
     exit
@@ -31,5 +31,5 @@ do
     while read -r -t 0.3 line; do :; done
 
     # Don't fail if the bar is being restarted
-    pkill -RTMIN+${signal} -x 'i3blocks|waybar' || true
+    pkill -RTMIN+${signal} -x waybar || true
 done < <(exec 9>&-; exec dbus-monitor "$changed" "$owner")

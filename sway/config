@@ -1,11 +1,4 @@
-# i3 config file (v4)
-#
-# Please see https://i3wm.org/docs/userguide.html for a complete reference!
-#
-# This config file uses keycodes (bindsym) and was written for the QWERTY
-# layout.
-#
-# Please see http://i3wm.org/docs/userguide.html for a complete reference!
+# sway config file: see man 5 sway
 
 set $mod Mod4
 
@@ -17,32 +10,16 @@ set $mod Mod4
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
 font pango:DejaVu Sans Mono 8
 
-# Before i3 v4.8, we used to recommend this one as the default:
-# font -misc-fixed-medium-r-normal--13-120-75-75-C-70-iso10646-1
-# The font above is very space-efficient, that is, it looks good, sharp and
-# clear in small sizes. However, its unicode glyph coverage is limited, the old
-# X core fonts rendering does not support right-to-left and this being a bitmap
-# font, it doesn’t scale on retina/hidpi displays.
-
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
 # start a terminal
-# sway: gnome-terminal reuses the server of the i3 session while both run,
-# so its windows open there; foot is independent. Switch back when sway runs alone.
-# bindsym $mod+Return exec i3-sensible-terminal
 bindsym $mod+Return exec foot
 
 # kill focused window
 bindsym $mod+Shift+d kill
 
-# start dmenu (a program launcher)
-# bindsym $mod+Shift+r exec dmenu_run
-# There also is the (new) i3-dmenu-desktop which only displays applications
-# shipping a .desktop file. It is a wrapper around dmenu, so you need that
-# installed.
-# sway: i3-dmenu-desktop quotes commands in a way sway doesn't understand, so
-# the apps with a Path in their .desktop file don't start.
+# start a program choosing it with dmenu (from suckless-tools)
 bindsym $mod+Shift+r exec j4-dmenu-desktop --display-binary --no-generic --term=foot
 
 # change focus
@@ -100,7 +77,6 @@ bindsym $mod+a focus parent
 #bindsym $mod+d focus child
 
 # rename the current workspace
-# sway: i3-input is X11/i3 only; ask the name with dmenu instead
 bindsym $mod+Shift+n exec swaymsg rename workspace to "'$(dmenu -p 'New workspace name' < /dev/null)'"
 
 # move the currently focused window to the scratchpad
@@ -160,17 +136,12 @@ bindsym $mod+Shift+greater move workspace to output left
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
-# sway: there is no "restart" command, only reload
-# bindsym $mod+Shift+Mod1+r restart
 # exit sway (logs you out of your Wayland session)
 bindsym $mod+Shift+q exec "swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'"
 bindsym $mod+Shift+Mod1+q exit
 
 # lock sway
 bindsym $mod+Shift+Mod1+l exec swaylock -f -c 000000
-# other options:
-# i3lock --color 000000
-# exec xset dpms force off
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -202,50 +173,34 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
+# Its config is in ../waybar
 bar {
-    # To go back to the plain sway bar comment out this line. status_command and
-    # the look below are only used by that; waybar has its own config.
     swaybar_command waybar
-    status_command i3blocks
-    position top
-    # sway: no "primary" output under Wayland
-    #     tray_output primary
-    tray_padding 0
-    font pango:FontAwesome 10
-    # sway: X11 output names; with none set the bar shows on every output
-    #     output primary
-    # vertical benq on baloo
-    #     output DP-1-1
-    # vertical benq on sherekhan
-    #     output DP-3-1
-    #     output HDMI-1
 }
 
-# Make the window open clicking on the volume blocklet floating
-for_window [window_role="^alsamixer$"] floating enable
+# The mixer, opened by right click on the volume in the bar
 for_window [app_id="pavucontrol"] floating enable, resize set 800 500
-
 
 # Note: use `xev` to find the keys
 
 # Volume control
-bindsym XF86AudioMute exec amixer -q -D pulse sset Master toggle && pkill -RTMIN+10 i3blocks
-bindsym XF86AudioRaiseVolume exec amixer -q -D pulse sset Master 5%+ unmute && pkill -RTMIN+10 i3blocks
-bindsym XF86AudioLowerVolume exec amixer -q -D pulse sset Master 5%- unmute && pkill -RTMIN+10 i3blocks
+bindsym XF86AudioMute exec amixer -q -D pulse sset Master toggle
+bindsym XF86AudioRaiseVolume exec amixer -q -D pulse sset Master 5%+ unmute
+bindsym XF86AudioLowerVolume exec amixer -q -D pulse sset Master 5%- unmute
 
-bindsym XF86AudioPlay exec /home/piro/etc/bin/i3-player-method PlayPause
-bindsym XF86AudioPrev exec /home/piro/etc/bin/i3-player-method Previous
-bindsym XF86AudioNext exec /home/piro/etc/bin/i3-player-method Next
+bindsym XF86AudioPlay exec /home/piro/etc/bin/player-method PlayPause
+bindsym XF86AudioPrev exec /home/piro/etc/bin/player-method Previous
+bindsym XF86AudioNext exec /home/piro/etc/bin/player-method Next
 
 # App shortcuts
 bindsym $mod+Shift+b exec firefox
 bindsym $mod+Shift+e exec pcmanfm
-# sway: XWayland only accepts our own user, synaptic runs as root
+# XWayland only accepts our own user, synaptic runs as root
 bindsym $mod+Shift+p exec xhost +si:localuser:root && pkexec synaptic
 # If the var is not set to GNOME the panel will be empty
 bindsym $mod+Shift+s exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+Shift+v exec gvim
-# sway: flameshot is unreliable here; select a region with slurp, save with grim
+# flameshot is unreliable here; select a region with slurp, save with grim
 bindsym Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
 
 # Special windows behaviour
@@ -264,16 +219,10 @@ bindsym XF86MonBrightnessDown exec sudo /home/piro/etc/bin/lenovo-backlight 5%-
 
 # Further info:
 #
-# use `xprop` to find properties of an app
-# Example about how to use props:
-#
-# - command criteria: https://i3wm.org/docs/userguide.html#command_criteria
-# - assign workspace: https://i3wm.org/docs/userguide.html#assign_workspace
-#
+# use `swaymsg -t get_tree` to find the app_id of a window (class if it uses
+# XWayland). See CRITERIA in man 5 sway.
 
-# --- sway-only settings ---------------------------------------------------
-# Under i3 these came from the GNOME settings daemons.
-
+# Keyboard and touchpad
 input type:keyboard {
     xkb_layout gb
 }
@@ -289,8 +238,7 @@ input type:touchpad {
 # start, such as the ssh passphrase prompt, cannot open a window.
 include /etc/sway/config.d/*
 
-# Under i3 these were started by gnome-session, from the autostart dirs.
-# "exec" runs at sway startup only, not on config reload.
+# Tray icons and other helpers. "exec" runs at sway startup only, not on config reload.
 exec nm-applet --indicator
 exec blueman-applet
 exec indicator-sound-switcher
@@ -298,5 +246,5 @@ exec synology-cloud-station-drive autostart
 # It segfaults showing the password dialog on native Wayland: use XWayland.
 exec env GDK_BACKEND=x11 /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 
-# Refresh the player block on track change.
-exec /home/piro/etc/bin/i3-player-notify
+# Refresh the player in the bar on track change.
+exec /home/piro/etc/bin/player-notify

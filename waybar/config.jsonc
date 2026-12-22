@@ -20,17 +20,17 @@
         "tooltip": false
     },
 
-    // The i3blocks script. bin/i3-player-notify sends the signal on track change.
+    // bin/player-notify sends the signal on track change.
     // Left click: play/pause; right: show the player; scroll: change track.
     "custom/player": {
-        "exec": "~/.config/i3blocks/player",
+        "exec": "~/.config/waybar/player",
         "interval": "once",
         "signal": 13,
         "tooltip": false,
-        "on-click": "BLOCK_BUTTON=1 ~/.config/i3blocks/player",
-        "on-click-right": "BLOCK_BUTTON=3 ~/.config/i3blocks/player",
-        "on-scroll-up": "BLOCK_BUTTON=4 ~/.config/i3blocks/player",
-        "on-scroll-down": "BLOCK_BUTTON=5 ~/.config/i3blocks/player"
+        "on-click": "BLOCK_BUTTON=1 ~/.config/waybar/player",
+        "on-click-right": "BLOCK_BUTTON=3 ~/.config/waybar/player",
+        "on-scroll-up": "BLOCK_BUTTON=4 ~/.config/waybar/player",
+        "on-scroll-down": "BLOCK_BUTTON=5 ~/.config/waybar/player"
     },
 
     "memory": {
