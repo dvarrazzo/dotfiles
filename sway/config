@@ -295,6 +295,5 @@ exec synology-cloud-station-drive autostart
 # It segfaults showing the password dialog on native Wayland: use XWayland.
 exec env GDK_BACKEND=x11 /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 
-# Refresh the player block on track change. The script needs
-# $XDG_RUNTIME_DIR/i3 to exist, for its lock.
-exec mkdir -p "$XDG_RUNTIME_DIR/i3" && exec /home/piro/etc/bin/i3-player-notify
+# Refresh the player block on track change.
+exec /home/piro/etc/bin/i3-player-notify

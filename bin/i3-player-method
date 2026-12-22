@@ -19,8 +19,13 @@ for service in $services
 do
     if [[ "$(qdbus $service $path $interface.CanControl || true)" == "true" ]]
     then
-        player=$service
-        echo "found player: $player" >&2
+        echo "found player: $service" >&2
+        [[ "$player" ]] || player=$service
+        if [[ "$(qdbus $service $path $interface.PlaybackStatus || true)" == "Playing" ]]
+        then
+            player=$service
+            break
+        fi
     fi
 done
 

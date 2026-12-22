@@ -7,27 +7,29 @@ set -euo pipefail
 # set -x
 
 signal=13
-path=/org/mpris/MediaPlayer2
-iface=org.freedesktop.DBus.Properties
-member=PropertiesChanged
-lockdir="$XDG_RUNTIME_DIR/i3/i3-player-notify.lock"
 
-function cleanup {
-    rmdir "$lockdir"
-}
-
-if mkdir "$lockdir" 2> /dev/null; then
-    trap "cleanup" EXIT
-else
-    echo "Already running" 2>&1
+exec 9> "$XDG_RUNTIME_DIR/i3-player-notify.lock"
+if ! flock -n 9; then
+    echo "Already running" >&2
     exit
 fi
 
-while read -d ' ' token
+# Notice changes in the state or track of a player, and players going away.
+changed="type='signal',path='/org/mpris/MediaPlayer2'"
+changed+=",interface='org.freedesktop.DBus.Properties',member='PropertiesChanged'"
+owner="type='signal',sender='org.freedesktop.DBus'"
+owner+=",member='NameOwnerChanged',arg0namespace='org.mpris.MediaPlayer2'"
+
+while read -r line
 do
-    if [ '"PlaybackStatus"' == "$token" ]
-    then
-        pkill -RTMIN+${signal} i3blocks
-    fi
-done < <(dbus-monitor \
-    "type='signal',path='${path}',interface='${iface}',member=${member}")
+    case "$line" in
+        *'"PlaybackStatus"'*|*'"Metadata"'*|*member=NameOwnerChanged*) ;;
+        *) continue ;;
+    esac
+
+    # State and track arrive as separate messages: wait for them to settle.
+    while read -r -t 0.3 line; do :; done
+
+    # Don't fail if the bar is being restarted
+    pkill -RTMIN+${signal} -x i3blocks || true
+done < <(exec 9>&-; exec dbus-monitor "$changed" "$owner")
