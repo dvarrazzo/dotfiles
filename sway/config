@@ -41,7 +41,9 @@ bindsym $mod+Shift+d kill
 # There also is the (new) i3-dmenu-desktop which only displays applications
 # shipping a .desktop file. It is a wrapper around dmenu, so you need that
 # installed.
-bindsym $mod+Shift+r exec --no-startup-id i3-dmenu-desktop
+# sway: i3-dmenu-desktop quotes commands in a way sway doesn't understand, so
+# the apps with a Path in their .desktop file don't start.
+bindsym $mod+Shift+r exec j4-dmenu-desktop --display-binary --no-generic --term=foot
 
 # change focus
 bindsym $mod+h focus left
