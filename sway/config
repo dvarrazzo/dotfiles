@@ -150,6 +150,10 @@ exec swayidle -w \
         resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock -f -c 000000'
 
+# don't lock or turn off the screen if there is a visible fullscreen window
+for_window [app_id=".*"] inhibit_idle fullscreen
+for_window [class=".*"] inhibit_idle fullscreen
+
 # resize window (you can also use the mouse for that)
 mode "resize" {
         # These bindings trigger as soon as you enter the resize mode
