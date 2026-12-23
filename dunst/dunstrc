@@ -1,0 +1,65 @@
+# Notifications, same colours as sway and waybar.
+# Apply the changes with: dunstctl reload
+
+[global]
+    follow = mouse
+    origin = top-right
+    offset = (12, 12)
+    width = (260, 380)
+    height = (0, 220)
+    notification_limit = 5
+    gap_size = 6
+
+    font = Ubuntu 11
+    markup = full
+    format = "<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = center
+    word_wrap = yes
+    show_age_threshold = 60
+    show_indicators = no
+
+    padding = 12
+    horizontal_padding = 14
+    text_icon_padding = 12
+    frame_width = 1
+    corner_radius = 8
+
+    icon_position = left
+    icon_theme = "Yaru, Humanity-Dark, Humanity, Adwaita, hicolor"
+    enable_recursive_icon_lookup = true
+    min_icon_size = 32
+    max_icon_size = 48
+
+    progress_bar_height = 8
+    progress_bar_min_width = 230
+    progress_bar_max_width = 350
+    progress_bar_horizontal_alignment = left
+    progress_bar_frame_width = 0
+    progress_bar_corner_radius = 4
+
+    # Click: open it. Middle: dismiss all. Right: dismiss.
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = close_all
+    mouse_right_click = close_current
+
+[urgency_low]
+    background = "#1a1a1a"
+    foreground = "#aaaaaa"
+    frame_color = "#333333"
+    highlight = "#5f676a"
+    timeout = 5
+
+[urgency_normal]
+    background = "#222222"
+    foreground = "#ffffff"
+    frame_color = "#4c7899"
+    highlight = "#4c7899"
+    timeout = 8
+
+[urgency_critical]
+    background = "#900000"
+    foreground = "#ffffff"
+    frame_color = "#cc1616"
+    highlight = "#ffffff"
+    timeout = 0
