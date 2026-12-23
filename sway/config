@@ -237,6 +237,9 @@ input type:touchpad {
 # start, such as the ssh passphrase prompt, cannot open a window.
 include /etc/sway/config.d/*
 
+# Wallpaper: Ubuntu 8.04 Hardy Heron. Keep it after the include, which sets one too.
+output * bg ~/Pictures/ubuntu-wallpapers/hardy-warty-final-ubuntu.png fill
+
 # Tray icons and other helpers. "exec" runs at sway startup only, not on config reload.
 exec nm-applet --indicator
 exec blueman-applet
