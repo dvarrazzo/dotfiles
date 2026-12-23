@@ -340,6 +340,7 @@ if v:lang =~ "utf8$" || v:lang =~ "UTF-8$"
 endif
 set nobackup            " don't create .bak files
 set noswapfile          " don't create .swp files
+set autoread            " reload files changed on disk, if not modified here
 
 " When editing a file, always jump to the last cursor position
 autocmd BufReadPost *
