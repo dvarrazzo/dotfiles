@@ -1,0 +1,73 @@
+# This desktop configuration (sway, waybar, foot, dunst) requires the following
+# packages. You can install them using:
+#
+#   grep -v '^#' packages.txt | xargs sudo apt install -y
+
+# Window manager, wallpaper, lock screen, X11 programs
+sway
+swaybg
+swaylock
+xwayland
+
+# Bar and notifications
+dunst
+libnotify-bin
+waybar
+
+# Terminal and editor
+foot
+vim-gtk3
+
+# Fonts and icons
+fonts-dejavu-mono
+fonts-font-awesome
+fonts-ubuntu
+humanity-icon-theme
+yaru-theme-icon
+
+# Run menu: dmenu is in suckless-tools
+j4-dmenu-desktop
+suckless-tools
+
+# Tray icons
+blueman
+network-manager-applet
+
+# Volume: amixer, its pulse device, mixer window
+alsa-utils
+libasound2-plugins
+pavucontrol
+
+# Player in the bar and media keys
+dbus-bin
+qdbus-qt5
+
+# Backlight keys (bin/lenovo-backlight)
+brightnessctl
+
+# Screenshots
+grim
+slurp
+
+# Monitors layout
+wdisplays
+
+# Ssh agent
+gcr4
+
+# Password dialog, and xhost, to run synaptic as root
+pkexec
+policykit-1-gnome
+synaptic
+x11-xserver-utils
+
+# Other programs with a shortcut
+gnome-clocks
+gnome-control-center
+pcmanfm
+
+# sudo add-apt-repository ppa:yktooo/ppa
+indicator-sound-switcher
+
+# Not in a repository, download it from the Synology website:
+# synology-cloud-station
