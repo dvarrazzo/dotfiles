@@ -76,6 +76,16 @@ window#waybar {
     color: #cc1616;
 }
 
+#idle_inhibitor {
+    padding: 0 4px 0 8px;
+    font-size: 12pt;
+    color: #666666;
+}
+
+#idle_inhibitor.activated {
+    color: #ffcc66;
+}
+
 #tray {
     padding: 0 4px;
 }

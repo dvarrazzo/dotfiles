@@ -9,7 +9,8 @@
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-right": [
         "custom/player", "memory", "disk", "network", "network#bandwidth",
-        "cpu", "battery", "temperature", "pulseaudio", "clock", "tray"
+        "cpu", "battery", "temperature", "pulseaudio", "clock",
+        "idle_inhibitor", "tray"
     ],
 
     "sway/workspaces": {
@@ -95,6 +96,14 @@
         "format-icons": ["\uf026", "\uf027", "\uf028"],
         "on-click": "amixer -q -D pulse sset Master toggle",
         "on-click-right": "pavucontrol"
+    },
+
+    // Click to keep the screen on: the cup is lit if active, see style.css.
+    // The timeouts are in sway/config, see swayidle.
+    "idle_inhibitor": {
+        "format": "\uf0f4",
+        "tooltip-format-activated": "Screen kept on",
+        "tooltip-format-deactivated": "Screen locks when idle"
     },
 
     "clock": {
