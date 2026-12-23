@@ -23,11 +23,15 @@ write permission, ``-b NAME`` to check out a different branch.
 System requirements
 -------------------
 
-I'd rather have them local but I don't seem to find a way to make them work
-correctly, so::
+Install the packages required by the shell, git, vim configuration and, on a
+desktop, by sway (see the notes in the file for what is not in Ubuntu)::
 
-    # for syntastic check on python files
-    sudo apt install python-flake8 python3-flake8
+    cd ~/etc
+    grep -v '^#' packages.txt | xargs sudo apt install -y
+    grep -v '^#' sway/packages.txt | xargs sudo apt install -y
+
+I'd rather have these local but I don't seem to find a way to make them work
+correctly, so::
 
     # for syntastic check on js/react files
     sudo npm install -g eslint eslint-config-standard eslint-plugin-promise \

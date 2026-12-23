@@ -1,0 +1,29 @@
+# The shell, git, vim, psql configuration requires the following packages. You
+# can install them using:
+#
+#   grep -v '^#' packages.txt | xargs sudo apt install -y
+#
+# See sway/packages.txt for the desktop.
+
+# Shell
+bash-completion
+direnv
+less
+tmux
+
+# Search: also used in vim
+fzf
+silversearcher-ag
+
+# Git
+git
+gitk
+
+# Editor
+vim-gtk3
+
+# Used by several scripts in bin/
+jq
+
+# Pager for psql, set in psqlrc
+pspg
