@@ -193,7 +193,6 @@ bindsym XF86AudioPrev exec /home/piro/etc/bin/player-method Previous
 bindsym XF86AudioNext exec /home/piro/etc/bin/player-method Next
 
 # App shortcuts
-bindsym $mod+Shift+b exec firefox
 bindsym $mod+Shift+e exec pcmanfm
 # XWayland only accepts our own user, synaptic runs as root
 bindsym $mod+Shift+p exec xhost +si:localuser:root && pkexec synaptic
