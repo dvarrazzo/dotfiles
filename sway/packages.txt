@@ -3,9 +3,10 @@
 #
 #   grep -v '^#' packages.txt | xargs sudo apt install -y
 
-# Window manager, wallpaper, lock screen, X11 programs
+# Window manager, wallpaper, idle timeout, lock screen, X11 programs
 sway
 swaybg
+swayidle
 swaylock
 xwayland
 

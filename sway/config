@@ -143,6 +143,13 @@ bindsym $mod+Shift+Mod1+q exit
 # lock sway
 bindsym $mod+Shift+Mod1+l exec swaylock -f -c 000000
 
+# lock after 10 minutes, screen off (not the laptop) after 15, lock on suspend
+exec swayidle -w \
+    timeout 600 'swaylock -f -c 000000' \
+    timeout 900 'swaymsg "output * power off"' \
+        resume 'swaymsg "output * power on"' \
+    before-sleep 'swaylock -f -c 000000'
+
 # resize window (you can also use the mouse for that)
 mode "resize" {
         # These bindings trigger as soon as you enter the resize mode
