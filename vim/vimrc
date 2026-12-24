@@ -321,11 +321,6 @@ function! F8UpdateIgnore()
     endif
 endfunction
 
-" Jedi is off: it runs a thread, and if the terminal is closed while vim is
-" running, vim can delete all of /tmp. Vim bug, seen from 9.1.0016 to 9.2.1584.
-let g:jedi#auto_initialization = 0
-let g:jedi#auto_vim_configuration = 0
-
 " Jedi: don't clobber my ag shortcut
 let g:jedi#usages_command = "<leader>u"
 let g:jedi#show_call_signatures = "2"
