@@ -210,8 +210,10 @@ bindsym $mod+Shift+p exec xhost +si:localuser:root && pkexec synaptic
 # If the var is not set to GNOME the panel will be empty
 bindsym $mod+Shift+s exec env XDG_CURRENT_DESKTOP=GNOME gnome-control-center
 bindsym $mod+Shift+v exec gvim
-# flameshot is unreliable here; select a region with slurp, save with grim
-bindsym Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+# select a region with slurp, annotate, copy or save it with swappy
+bindsym Print exec grim -g "$(slurp)" - | swappy -f -
+# same, but save it straight away
+bindsym Shift+Print exec grim -g "$(slurp)" ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
 
 # Special windows behaviour
 for_window [class="^Gitk$"] floating enable

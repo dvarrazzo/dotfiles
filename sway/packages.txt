@@ -49,6 +49,11 @@ brightnessctl
 # Screenshots
 grim
 slurp
+swappy
+wl-clipboard
+
+# Screen sharing
+xdg-desktop-portal-wlr
 
 # Monitors layout
 wdisplays
