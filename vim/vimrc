@@ -447,6 +447,17 @@ hi link ALEInfoSign    ALEVirtualTextInfo
 " Darker strip behind the signs, or they look darker than the messages
 hi SignColumn ctermbg=236 guibg=#303030
 
+" Completion menu, selected item, and help beside it (by default it uses the
+" colors of the selected item).
+hi Pmenu        ctermfg=252 ctermbg=237 guifg=#d0d0d0 guibg=#3a3a3a
+hi PmenuSel     ctermfg=231 ctermbg=24  guifg=#ffffff guibg=#005f87
+hi PmenuSbar    ctermbg=239 guibg=#4e4e4e
+hi PmenuThumb   ctermbg=246 guibg=#949494
+hi CompleteInfo ctermfg=252 ctermbg=235 guifg=#d0d0d0 guibg=#262626
+if exists("+completepopup")
+    set completepopup=highlight:CompleteInfo
+endif
+
 set guifont=Monospace\ 9 " smaller font
 set statusline=%<%f%h%m%r\ %y%=[%b\ 0x%B]\ \ [%l,%c%V]\ %P
 set laststatus=2        " Always show the status line
