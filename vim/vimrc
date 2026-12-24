@@ -260,6 +260,9 @@ let g:ale_pattern_options = {
 \ '.*\.pyi$': {'ale_linters': ['mypy']},
 \}
 let g:ale_python_ruff_use_global = 0
+" reveal_type is known to mypy: don't hide its output with an "undefined name".
+" For flake8 see F8UpdateIgnore().
+let g:ale_python_ruff_options = "--config 'builtins=[\"reveal_type\"]'"
 
 nnoremap <leader>f :ALEFix<CR>
 
@@ -311,11 +314,10 @@ endfunction
 
 " Update the global ale var to reflect the buffer content
 function! F8UpdateIgnore()
+    let g:ale_python_flake8_options = '--builtins=reveal_type'
     if exists('b:flake8_silenced') && len(b:flake8_silenced) > 0
-        let g:ale_python_flake8_options =
-            \ '--ignore=' . join(keys(b:flake8_silenced),',')
-    else
-        let g:ale_python_flake8_options = ''
+        let g:ale_python_flake8_options .=
+            \ ' --ignore=' . join(keys(b:flake8_silenced),',')
     endif
 endfunction
 
