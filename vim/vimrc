@@ -247,6 +247,7 @@ autocmd FileType rst setl spell
 
 " ALE configuration
 let g:ale_echo_msg_format = '[%code%] %severity%: %s (%linter%)'
+let g:ale_virtualtext_prefix = '%type%: '  " by default it starts with a comment sign
 let g:ale_fixers = {
 \   'python': ['ruff', 'ruff_format', 'isort', 'black'],
 \   'javascript': ['eslint'],
@@ -426,6 +427,18 @@ if &t_Co >= 256 && !has("gui_running")
     hi SpellRare  ctermbg=54
     hi SpellLocal ctermbg=23
 endif
+
+" ALE messages at the end of the line: by default they look like comments.
+" Style errors and style warnings are linked to the first two.
+hi ALEVirtualTextError   ctermfg=217 ctermbg=52 guifg=#ffafaf guibg=#5f0000
+hi ALEVirtualTextWarning ctermfg=223 ctermbg=58 guifg=#ffd7af guibg=#5f5f00
+hi ALEVirtualTextInfo    ctermfg=153 ctermbg=24 guifg=#afd7ff guibg=#005f87
+" Same colors for the signs on the left
+hi link ALEErrorSign   ALEVirtualTextError
+hi link ALEWarningSign ALEVirtualTextWarning
+hi link ALEInfoSign    ALEVirtualTextInfo
+" Darker strip behind the signs, or they look darker than the messages
+hi SignColumn ctermbg=236 guibg=#303030
 
 set guifont=Monospace\ 9 " smaller font
 set statusline=%<%f%h%m%r\ %y%=[%b\ 0x%B]\ \ [%l,%c%V]\ %P
