@@ -26,9 +26,8 @@ fonts-ubuntu
 humanity-icon-theme
 yaru-theme-icon
 
-# Run menu: dmenu is in suckless-tools
-j4-dmenu-desktop
-suckless-tools
+# Run menu
+fuzzel
 
 # Tray icons
 blueman

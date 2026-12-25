@@ -19,8 +19,8 @@ bindsym $mod+Return exec foot
 # kill focused window
 bindsym $mod+Shift+d kill
 
-# start a program choosing it with dmenu (from suckless-tools)
-bindsym $mod+Shift+r exec j4-dmenu-desktop --display-binary --no-generic --term=foot
+# start a program choosing it with fuzzel
+bindsym $mod+Shift+r exec fuzzel --terminal='foot -e'
 
 # change focus
 bindsym $mod+h focus left
@@ -76,8 +76,8 @@ bindsym $mod+a focus parent
 # focus the child container
 #bindsym $mod+d focus child
 
-# rename the current workspace
-bindsym $mod+Shift+n exec swaymsg rename workspace to "'$(dmenu -p 'New workspace name' < /dev/null)'"
+# rename the current workspace (do nothing on esc or empty name)
+bindsym $mod+Shift+n exec name="$(fuzzel --dmenu --prompt-only 'New workspace name: ')" && [ -n "$name" ] && swaymsg rename workspace to "'$name'"
 
 # move the currently focused window to the scratchpad
 bindsym $mod+minus move scratchpad

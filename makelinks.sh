@@ -52,6 +52,7 @@ link gdbinit ~/.gdbinit
 link flake8 ~/.config/flake8
 link sway/config ~/.config/sway/config
 link foot/foot.ini ~/.config/foot/foot.ini
+link fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
 link waybar ~/.config/waybar
 link dunst/dunstrc ~/.config/dunst/dunstrc
 link swappy/config ~/.config/swappy/config
