@@ -95,7 +95,7 @@
         "format-muted": "\uf026 <s>{volume}%</s>",
         "format-icons": ["\uf026", "\uf027", "\uf028"],
         "on-click": "amixer -q -D pulse sset Master toggle",
-        "on-click-right": "pavucontrol"
+        "on-click-right": "pavucontrol --tab=1"
     },
 
     // Click to keep the screen on: the cup is lit if active, see style.css.
