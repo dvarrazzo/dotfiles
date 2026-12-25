@@ -22,6 +22,9 @@ bindsym $mod+Shift+d kill
 # start a program choosing it with fuzzel
 bindsym $mod+Shift+r exec fuzzel --terminal='foot -e'
 
+# pick an emoji: type it in the focused window and copy it to the clipboard
+bindsym $mod+period exec rofimoji --selector fuzzel --typer wtype --clipboarder wl-copy --action type copy
+
 # change focus
 bindsym $mod+h focus left
 bindsym $mod+j focus down

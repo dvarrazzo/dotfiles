@@ -29,6 +29,11 @@ yaru-theme-icon
 # Run menu
 fuzzel
 
+# Emoji picker
+fonts-noto-color-emoji
+rofimoji
+wtype
+
 # Tray icons
 blueman
 network-manager-applet
