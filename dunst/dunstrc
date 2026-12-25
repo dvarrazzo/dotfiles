@@ -43,6 +43,9 @@
     mouse_middle_click = close_all
     mouse_right_click = close_current
 
+    # Menu to choose between the actions of a notification
+    dmenu = /usr/bin/fuzzel --dmenu --prompt=
+
 [urgency_low]
     background = "#1a1a1a"
     foreground = "#aaaaaa"
