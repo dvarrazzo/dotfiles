@@ -51,6 +51,7 @@ link vim/vimrc ~/.vimrc
 link gdbinit ~/.gdbinit
 link flake8 ~/.config/flake8
 link sway/config ~/.config/sway/config
+link sway/sway-portals.conf ~/.config/xdg-desktop-portal/sway-portals.conf
 link foot/foot.ini ~/.config/foot/foot.ini
 link fuzzel/fuzzel.ini ~/.config/fuzzel/fuzzel.ini
 link waybar ~/.config/waybar
