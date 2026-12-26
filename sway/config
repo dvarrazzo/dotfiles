@@ -143,12 +143,13 @@ bindsym $mod+Shift+c reload
 bindsym $mod+Shift+q exec "swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -b 'Yes, exit sway' 'swaymsg exit'"
 bindsym $mod+Shift+Mod1+q exit
 
-# lock sway
-bindsym $mod+Shift+Mod1+l exec swaylock -f -c 000000
+# lock sway. swaylock doesn't tell anyone that the screen is locked: loginctl
+# sends the logind Lock signal, which makes KeePassXC lock its databases.
+bindsym $mod+Shift+Mod1+l exec 'swaylock -f -c 000000; loginctl lock-session'
 
 # lock after 10 minutes, screen off (not the laptop) after 15, lock on suspend
 exec swayidle -w \
-    timeout 600 'swaylock -f -c 000000' \
+    timeout 600 'swaylock -f -c 000000; loginctl lock-session' \
     timeout 900 'swaymsg "output * power off"' \
         resume 'swaymsg "output * power on"' \
     before-sleep 'swaylock -f -c 000000'
