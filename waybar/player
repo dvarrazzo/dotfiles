@@ -81,25 +81,31 @@ metadata=$(qdbus $player $path $interface.Metadata)
 
 # Print a metadata field. Fields with many values, such as the artists, have the
 # values after the first on lines of their own: join them, to display
-# everything on one line.
+# everything on one line. Cut the value to $2 characters: if the bar is wider
+# than the screen, the modules on its right (tray etc.) are not visible.
 function field () {
-    awk -v key="xesam:$1:" '
+    local value
+    value=$(awk -v key="xesam:$1:" '
         $1 == key { found = 1; sub(/^[^ ]+ ?/, ""); out = $0; next }
         /^[a-z]+:[A-Za-z]+: / { found = 0 }
         found && $0 { out = out ", " $0 }
-        END { print out }' <<< "$metadata" | escape_html
+        END { print out }' <<< "$metadata")
+    if (( ${#value} > $2 )); then
+        value="${value:0:$2 - 3}..."
+    fi
+    escape_html <<< "$value"
 }
 
-title=$(field title)
+title=$(field title 35)
 rv="$u_music ${title:-unknown}"
 
-album=$(field album)
+album=$(field album 15)
 [ "$album" ] && rv="$u_disc $album $u_nbsp $rv"
 
-artist=$(field artist)
+artist=$(field artist 20)
 [ "$artist" ] && rv="$u_mic $artist $u_nbsp $rv"
 
-track=$(field trackNumber)
+track=$(field trackNumber 5)
 [ "$track" ] && rv="$rv $u_nbsp #$track"
 
 echo "$rv $u_nbsp $icon"
