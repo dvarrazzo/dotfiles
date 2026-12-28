@@ -14,7 +14,9 @@
     ],
 
     "sway/workspaces": {
-        "disable-scroll": true
+        "disable-scroll-wraparound": true,
+        // Higher is slower, for both the touchpad and the wheel
+        "smooth-scrolling-threshold": 2
     },
 
     "sway/mode": {
