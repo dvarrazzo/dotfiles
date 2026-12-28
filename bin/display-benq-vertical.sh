@@ -1,51 +1,13 @@
 #!/bin/sh
 
-# Hint: use arandr; see ~/.screenlayout/
+# BenQ on the right of the laptop, rotated clockwise.
+#
+# Hint: use wdisplays to try a layout, 'swaymsg -t get_outputs' to read it.
 
-#!/bin/sh
-case $(hostname) in
-    baloo)
+set -e
 
-        # On the left
-        # xrandr \
-        #     --output eDP-1 --primary --mode 1920x1080 --pos 2160x1670 --rotate normal \
-        #     --output DP-1-1 --mode 3840x2160 --pos 0x0 --rotate left \
-        #     --output DP-1 --off \
-        #     --output DP-1-2 --off \
-        #     --output DP-1-3 --off \
-        #     --output DP-2 --off \
-        #     --output HDMI-1 --off
+# Matched by name, not by port: DP-5 can change with the dock or the cable.
+benq='BNQ BenQ EW2780U 31L02900019'
 
-        # On the right
-        xrandr \
-            --output eDP-1 --primary --mode 1920x1080 --pos 0x2000 --rotate normal \
-            --output DP-1-1 --mode 3840x2160 --pos 1920x0 --rotate right \
-            --output DP-1 --off \
-            --output DP-1-2 --off \
-            --output DP-1-3 --off \
-            --output DP-2 --off \
-            --output HDMI-1 --off
-        ;;
-
-    sherekhan)
-        # On the right
-        xrandr \
-            --output eDP-1 --primary --mode 1920x1200 --pos 0x1900 --rotate normal \
-            --output DP-3-1 --mode 3840x2160 --pos 1920x0 --rotate right \
-            --output HDMI-1 --off \
-            # --output HDMI-1 --mode 3840x2160 --pos 1920x0 --rotate right \
-            # --output DP-3-1 --off
-            # --output DP-1 --off \
-            # --output DP-2 --off \
-            # --output DP-3 --off \
-            # --output DP-3-2 --off \
-            # --output DP-3-3 --off \
-            # --output DP-4 --off \
-            # --output HDMI-1 --off
-        ;;
-
-    *)
-        echo "unknown laptop: $(hostname)" >&2
-        exit 1
-        ;;
-esac
+swaymsg "output eDP-1 enable mode 1920x1200 position 0 1900 transform normal"
+swaymsg "output \"$benq\" enable mode 3840x2160 position 1920 0 transform 90"
